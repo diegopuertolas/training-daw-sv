@@ -4,11 +4,12 @@
 // (parentElement, children, closest...). No modifiques nada todavía: sólo leer.
 
 // 1. El texto del <h1>.
-console.log(document.querySelector('h1').textContent)
+console.log(document.querySelector('h1').textContent);
 console.log(document.querySelector('#title').textContent);
 
 // 2. Cuántos <article> hay en la página.
-console.log(document.querySelectorAll('article').length)
+console.log(document.querySelectorAll('article')); // --> NodeList
+console.log(document.querySelectorAll('article').length) // --> 2
 
 // 3. El título (<h2>) de la segunda entrada, buscando SÓLO dentro de #segunda-entrada.
 console.log(document.querySelector('#segunda-entrada').firstElementChild.textContent)
