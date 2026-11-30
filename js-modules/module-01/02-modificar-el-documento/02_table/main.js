@@ -38,9 +38,17 @@ function crearFila(usuario) {
     return tr
 }
 
+function pintar(usuarios) {
+    tbody.replaceChildren(...usuarios.map(crearFila))
+}
+
 boton.addEventListener('click', () => {
     const usuario = pendientes.shift()
     if (!usuario) return
 
-    tbody.append(crearFila(usuario))
+    usuarios = [...usuarios, usuario]
+    pintar(usuarios)
+    boton.disabled = pendientes.length === 0
 })
+
+pintar(usuarios)

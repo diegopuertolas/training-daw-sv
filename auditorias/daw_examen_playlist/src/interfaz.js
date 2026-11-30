@@ -33,8 +33,10 @@ const crearElemento = (cancion) => {
   button.textContent = 'Quitar'
 
   li.dataset.id = 1;
-  li.textContent = $`${cancion.titulo} · ${cancion.artista} (${formatearDuracion(cancion.duration)})`
+  li.textContent = `${cancion.titulo} · ${cancion.artista} ${formatearDuracion(cancion.duration)}`
   li.append(button)
+
+  return li;
 };
 
 /**

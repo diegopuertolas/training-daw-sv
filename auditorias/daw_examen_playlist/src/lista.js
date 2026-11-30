@@ -90,9 +90,8 @@ const masLargaQue = (segundos) => {
  */
 const describir = (lista) => {
   return lista.map((c) => {
-    `${c.titulo} · ${c.artista} (${formatearDuracion(c.duracion)})`
-  })
-
+    return `${c.titulo} · ${c.artista} (${formatearDuracion(c.duracion)})`
+  });
 };
 
 /**
@@ -103,7 +102,8 @@ const describir = (lista) => {
  *   duracionTotal([])                                     -> 0
  */
 const duracionTotal = (lista) => {
-  lista.reduce(a)
+  if (lista.length === 0) return 0;
+  return lista.map(item => item.duracion).reduce((acc, n) => n += acc);
 };
 
 /**
@@ -114,7 +114,13 @@ const duracionTotal = (lista) => {
  *   contarPorGenero([])    -> {}
  */
 const contarPorGenero = (lista) => {
-  
+  const conteo = {};
+
+  lista.forEach((cancion) => {
+    conteo[cancion.genero] = (conteo[cancion.genero] ?? 0) + 1;
+  });
+
+  return conteo;
 };
 
 module.exports = {

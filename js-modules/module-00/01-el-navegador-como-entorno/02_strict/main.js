@@ -10,6 +10,6 @@
 // siempre, así que este error aparecería sin necesidad de escribir 'use strict'.
 'use strict'
 
-let x = 10;
+x = 10;
 
 console.log(`El valor de x es: ${x}`);
