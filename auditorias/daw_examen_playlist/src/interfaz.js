@@ -25,17 +25,17 @@ const { formatearDuracion, duracionTotal, deshacerUltima } = require('./lista');
  * Usa document.createElement. Devuelve el <li>.
  */
 const crearElemento = (cancion) => {
-  
   const li = document.createElement('li');
-  const button = document.createElement('button');
+  const boton = document.createElement('button');
+  boton.type = 'button';
+  boton.className = 'quitar';
+  boton.textContent = 'Quitar';
 
-  button.className = 'quitar'
-  button.textContent = 'Quitar'
-
-  li.dataset.id = 1;
-  li.textContent = `${cancion.titulo} · ${cancion.artista} ${formatearDuracion(cancion.duration)}`
-  li.append(button)
-
+  li.dataset.id = cancion.id;
+  li.append(
+    `${cancion.titulo} · ${cancion.artista} (${formatearDuracion(cancion.duracion)}) `,
+    boton,
+  );
   return li;
 };
 
@@ -44,11 +44,7 @@ const crearElemento = (cancion) => {
  * canción de la lista. Si se llama dos veces, no se duplican los elementos.
  */
 const pintarLista = (lista, ul) => {
-  ul.replaceChildren();
-  for (const cancion in lista) {
-    const li = crearElemento('li');
-    li.textContent = $`${cancion.titulo} · ${cancion.artista} (${formatearDuracion(cancion.duration)})`
-  }
+  ul.replaceChildren(...lista.map(crearElemento));
 };
 
 /**
@@ -58,9 +54,7 @@ const pintarLista = (lista, ul) => {
  *   actualizarTotal(lista, document.querySelector('#total'));  // <span>12:23</span>
  */
 const actualizarTotal = (lista, elemento) => {
-  elemento = document.querySelector('#total')
-  elemento.innerHTML = '';
-  elemento.textContent = `${formatearDuracion(lista.duracion)}`;
+  elemento.textContent = formatearDuracion(duracionTotal(lista));
 };
 
 /**
@@ -80,7 +74,47 @@ const actualizarTotal = (lista, elemento) => {
  * una nueva, porque los tests miran ese mismo array.
  */
 const iniciar = (lista) => {
-  // TODO
+  const ul = document.querySelector('#lista');
+  const total = document.querySelector('#total');
+  const formulario = document.querySelector('#form-cancion');
+
+  const actualizarPagina = () => {
+    pintarLista(lista, ul);
+    actualizarTotal(lista, total);
+  };
+
+  document.querySelector('#deshacer').addEventListener('click', () => {
+    deshacerUltima(lista);
+    actualizarPagina();
+  });
+
+  ul.addEventListener('click', (evento) => {
+    const boton = evento.target.closest('button.quitar');
+    if (!boton) return;
+
+    const elemento = boton.closest('li');
+    const indice = lista.findIndex((cancion) => cancion.id === Number(elemento.dataset.id));
+    if (indice === -1) return;
+
+    lista.splice(indice, 1);
+    actualizarPagina();
+  });
+
+  formulario.addEventListener('submit', (evento) => {
+    evento.preventDefault();
+
+    const id = Math.max(0, ...lista.map((cancion) => cancion.id)) + 1;
+    lista.push({
+      id,
+      titulo: formulario.elements.titulo.value,
+      artista: formulario.elements.artista.value,
+      genero: formulario.elements.genero.value,
+      duracion: Number(formulario.elements.duracion.value),
+    });
+    actualizarPagina();
+  });
+
+  actualizarPagina();
 };
 
 module.exports = { crearElemento, pintarLista, actualizarTotal, iniciar };

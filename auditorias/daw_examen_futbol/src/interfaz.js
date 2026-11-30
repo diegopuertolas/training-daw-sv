@@ -105,12 +105,44 @@ const actualizarResumen = (partidos, elemento) => {
 const iniciar = (partidos) => {
   const tbody = document.getElementById('partidos');
   const resumen = document.getElementById('resumen');
+  const formulario = document.getElementById('form-partido');
 
-  // a
   const actualizarPagina = () => {
     pintarPartidos(partidos, tbody);
     actualizarResumen(partidos, resumen);
-  }
+  };
+
+  document.getElementById('anular-jornada').addEventListener('click', () => {
+    anularUltimaJornada(partidos);
+    actualizarPagina();
+  });
+
+  tbody.addEventListener('click', (evento) => {
+    const boton = evento.target.closest('button.anular');
+    if (!boton) return;
+
+    const fila = boton.closest('tr');
+    const indice = partidos.findIndex((partido) => partido.id === Number(fila.dataset.id));
+    if (indice === -1) return;
+
+    partidos.splice(indice, 1);
+    actualizarPagina();
+  });
+
+  formulario.addEventListener('submit', (evento) => {
+    evento.preventDefault();
+
+    const id = Math.max(0, ...partidos.map((partido) => partido.id)) + 1;
+    partidos.push({
+      id,
+      jornada: Number(formulario.elements.jornada.value),
+      local: formulario.elements.local.value,
+      visitante: formulario.elements.visitante.value,
+      golesLocal: Number(formulario.elements['goles-local'].value),
+      golesVisitante: Number(formulario.elements['goles-visitante'].value),
+    });
+    actualizarPagina();
+  });
 
   actualizarPagina();
 };

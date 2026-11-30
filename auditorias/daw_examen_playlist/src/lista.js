@@ -38,7 +38,7 @@ const formatearDuracion = (segundos) => {
  *   anadirCancion([c1, c2], c3) -> 3   (y la lista queda [c1, c2, c3])
  */
 const anadirCancion = (lista, cancion) => {
-  return newLista = lista.push(cancion);
+  return lista.push(cancion);
 };
 
 /**
@@ -61,8 +61,8 @@ const deshacerUltima = (lista) => {
  *   porGenero(lista, 'Pop') -> [ ...sólo las canciones de pop ]
  */
 const porGenero = (lista, genero) => {
-  const formatedGenre = genero.trim().toLowerCase();
-  return lista.filter(c => c.genero === formatedGenre)
+  const generoBuscado = genero.trim().toLowerCase();
+  return lista.filter((cancion) => cancion.genero.trim().toLowerCase() === generoBuscado);
 };
 
 /**
@@ -75,10 +75,7 @@ const porGenero = (lista, genero) => {
  *   lista.filter(masLargaQue(240))    -> las que duran más de 4 minutos
  */
 const masLargaQue = (segundos) => {
-  return (cancion) => {
-    if (cancion.duracion > segundos) return true;
-    else return false;
-  }
+  return (cancion) => cancion.duracion > segundos;
 };
 
 /**
@@ -102,8 +99,7 @@ const describir = (lista) => {
  *   duracionTotal([])                                     -> 0
  */
 const duracionTotal = (lista) => {
-  if (lista.length === 0) return 0;
-  return lista.map(item => item.duracion).reduce((acc, n) => n += acc);
+  return lista.reduce((total, cancion) => total + cancion.duracion, 0);
 };
 
 /**

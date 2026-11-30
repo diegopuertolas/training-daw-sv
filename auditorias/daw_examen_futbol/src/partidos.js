@@ -41,7 +41,7 @@ const ganador = (partido) => {
  */
 const anadirPartido = (partidos, partido) => {
   if (partido.local === partido.visitante) return false;
-  if (partidos.find(p => p.id === partido.id)) return false;
+  if (partidos.some((p) => p.id === partido.id)) return false;
   partidos.push(partido);
   return true;
 };
@@ -170,7 +170,16 @@ const puntosDe = (partidos, equipo) => {
 // Comprueba el extra con:  npm run test:extra
 // =============================================================================
 const clasificacion = (partidos) => {
-  // TODO (extra)
+  const equipos = [];
+
+  for (const partido of partidos) {
+    if (!equipos.includes(partido.local)) equipos.push(partido.local);
+    if (!equipos.includes(partido.visitante)) equipos.push(partido.visitante);
+  }
+
+  return equipos
+    .map((equipo) => ({ equipo, puntos: puntosDe(partidos, equipo) }))
+    .sort((a, b) => b.puntos - a.puntos || a.equipo.localeCompare(b.equipo));
 };
 
 module.exports = {

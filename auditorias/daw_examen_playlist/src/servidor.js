@@ -21,11 +21,7 @@ const { pedirCatalogo, pedirCancion } = require('./api');
  *   esperar(1000).then(() => console.log('ha pasado un segundo'));
  */
 const esperar = (ms) => {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve(`Han pasado ${ms}`)
-    }, ms)
-  })
+  return new Promise((resolve) => setTimeout(resolve, ms));
 };
 
 /**
@@ -35,15 +31,8 @@ const esperar = (ms) => {
  *   cargarTitulos().then((t) => console.log(t));
  *     // ['Luz de neón', 'Verano en Marte', ...]
  */
-const cargarTitulos = () => {
-  /*
-  return new Promise((resolve) => {
-    pedirCatalogo()
-      .then((canciones) => canciones.map((c) => c.titulo))
-      .then((r) => console.log(r));
-  })
-  */
-};
+const cargarTitulos = () =>
+  pedirCatalogo().then((canciones) => canciones.map((cancion) => cancion.titulo));
 
 /**
  * 2.3 · Pide una canción al servidor y devuelve una promesa que se cumple con
@@ -53,7 +42,6 @@ const cargarTitulos = () => {
  *   cargarCancion(1)  -> promesa que se cumple con { id: 1, titulo: 'Luz de neón', ... }
  *   cargarCancion(99) -> promesa que se cumple con null
  */
-const cargarCancion = (id) => {
-};
+const cargarCancion = (id) => pedirCancion(id).catch(() => null);
 
 module.exports = { esperar, cargarTitulos, cargarCancion };
